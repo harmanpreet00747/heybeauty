@@ -2,7 +2,12 @@ import { StatusBar } from "expo-status-bar";
 import { StyleSheet, Text, View } from "react-native";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { BottomSheetModalProvider } from "@gorhom/bottom-sheet";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { NavigationContainer } from "@react-navigation/native";
+import UserStack from "@/navigation/UserStack";
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();
@@ -29,25 +34,15 @@ export default function App() {
   }, [fontsLoaded, error]);
 
   return (
-    <View style={styles.container}>
-      <Text
-        style={{
-          fontFamily: "tartuffo_bold",
-          fontSize: 45,
-        }}
-      >
-        Heading
-      </Text>
-      <Text
-        style={{
-          fontFamily: "roobertpro_medium",
-          fontSize: 25,
-        }}
-      >
-        Subheading
-      </Text>
-      <StatusBar style="auto" />
-    </View>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <BottomSheetModalProvider>
+        <SafeAreaProvider>
+          <NavigationContainer>
+            <UserStack />
+          </NavigationContainer>
+        </SafeAreaProvider>
+      </BottomSheetModalProvider>
+    </GestureHandlerRootView>
   );
 }
 

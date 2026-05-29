@@ -1,4 +1,3 @@
-import { blue } from "./../../node_modules/react-native-reanimated/src/Colors";
 export const Colors = {
   black: "#0D1619",
   white: "#FFFFFF",

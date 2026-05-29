@@ -2,7 +2,7 @@
   "expo": {
     "name": "HeyBeauty",
     "slug": "heybeauty-app-expo",
-    "version": "1.1.0",
+    "version": "1.1.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -21,7 +21,7 @@
         "backgroundColor": "#ffffff"
       },
       "package": "app.heybeauty.mobile",
-      "versionCode": 2
+      "versionCode": 5
     },
     "web": {
       "favicon": "./assets/favicon.png"
